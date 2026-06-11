@@ -1,0 +1,13 @@
+- name: Copy docker compose
+  copy:
+    src: docker-compose.yaml
+    dest: /home/app-user/docker-compose.yaml
+- name: Docker login
+  docker_login:
+    registry_url: "{{docker_registry}}"
+    username: "{{docker_username}}"
+    password: "{{docker_password}}"
+- name: Start containers from compose
+  community.docker.docker_compose_v2:
+    project_src: /home/app-user
+    state: present
